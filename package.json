@@ -1,0 +1,20 @@
+{
+  "name": "accademia-niko-romito-ux-analysis",
+  "version": "1.0.0",
+  "description": "UX Analysis, Sitemap, and Restyling Recommendations for Accademia Niko Romito",
+  "author": "Simone Cigliano <simone@qubify.it>",
+  "license": "CONFIDENTIAL",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YOUR_USERNAME/accademia-ux-analysis.git"
+  },
+  "keywords": [
+    "ux-analysis",
+    "sitemap",
+    "restyling",
+    "accademia-niko-romito",
+    "web-design",
+    "conversion-optimization"
+  ],
+  "type": "module"
+}

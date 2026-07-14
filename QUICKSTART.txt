@@ -1,0 +1,154 @@
+✅ GUIDA RAPIDA - Deploy su Vercel (5 minuti)
+================================================
+
+## 1️⃣ PREPARA I FILE LOCALI (1 min)
+
+Crea una cartella:
+```bash
+mkdir accademia-ux-analysis
+cd accademia-ux-analysis
+```
+
+Copia i file forniti:
+- index.html
+- README.md
+- .gitignore
+- package.json
+
+## 2️⃣ CREA REPO GITHUB (1 min)
+
+### Se NON hai Git installato:
+Scarica da: https://git-scm.com/download/win (Windows) o https://brew.sh (Mac)
+
+### Se hai Git:
+```bash
+# Inizializza repo
+git init
+
+# Aggiungi file
+git add .
+
+# Commit
+git commit -m "Initial commit: UX Analysis"
+
+# Rinomina branch
+git branch -M main
+```
+
+### Su GitHub.com:
+1. Clicca + (top right) → "New Repository"
+2. Nome: `accademia-ux-analysis`
+3. Descrizione: "UX Analysis and Restyling Recommendations for Accademia Niko Romito"
+4. Public (per Vercel)
+5. Clicca "Create Repository"
+
+### Dopo creazione repo, copia i comandi da GitHub:
+```bash
+git remote add origin https://github.com/YOUR_USERNAME/accademia-ux-analysis.git
+git push -u origin main
+```
+
+## 3️⃣ DEPLOY SU VERCEL (2 minuti)
+
+### Opzione A: Via GitHub (CONSIGLIATO)
+1. Vai su https://vercel.com/new
+2. Clicca "Import Git Repository"
+3. Incolla: https://github.com/YOUR_USERNAME/accademia-ux-analysis
+4. Clicca "Import"
+5. Clicca "Deploy" (nessuna config necessaria)
+6. ✅ Aspetta 30 secondi
+
+**LIVE:** https://accademia-ux-analysis.vercel.app
+
+---
+
+### Opzione B: Via CLI (se preferisci)
+```bash
+# Installa Vercel CLI
+npm install -g vercel
+
+# Deploy da cartella progetto
+vercel
+
+# Rispondi alle domande (premi Enter per default)
+# ✅ Output: https://accademia-ux-analysis.vercel.app
+```
+
+---
+
+## 4️⃣ CONDIVIDI CON CLIENTE
+
+Email template:
+```
+Caro [Cliente],
+
+Ho completato l'analisi UX e sitemap del vostro sito. 
+Troverete il report completo qui:
+
+👉 https://accademia-ux-analysis.vercel.app
+
+Potete navigare tra 4 sezioni:
+📍 Overview - Stato attuale
+🗺️ Sitemap - Architettura informativa
+⚙️ UX Analysis - 6 aree critiche
+💡 Suggerimenti - 18 miglioramenti prioritizzati
+
+Sono disponibile per discutere i risultati.
+
+Cordiali saluti,
+Simone Cigliano
+Qubify
+```
+
+---
+
+## 5️⃣ UPDATE FUTURI (se serve modificare)
+
+Dopo il primo deploy, per aggiornamenti:
+
+```bash
+# Modifica il file
+# Es: index.html → aggiungi nuovo suggerimento
+
+# Commit & Push
+git add index.html
+git commit -m "Update: Add new recommendations"
+git push origin main
+
+# Vercel auto-redeploy in ~1 minuto ✅
+```
+
+---
+
+## ⚠️ TROUBLESHOOTING
+
+**P: Non riesco a fare deploy su Vercel**
+R: Assicurati che:
+   - Repository sia PUBLIC (non private)
+   - File sia denominato "index.html" (esatto)
+   - Sia nella root della cartella
+
+**P: Il sito appare lento**
+R: Pulisci cache: Ctrl+Shift+Delete (Incognito mode)
+
+**P: Voglio custom domain (es. ux-analysis.qubify.it)**
+R: In Vercel → Project Settings → Domains → Add Domain
+
+---
+
+## 🎯 CHECKLIST
+
+- ✅ Cartella locale creata con 4 file
+- ✅ Git inizializzato (git init)
+- ✅ Repository GitHub creato e connesso
+- ✅ Push su main branch completato
+- ✅ Vercel connected al repo GitHub
+- ✅ Deploy completato
+- ✅ URL live testato nel browser
+- ✅ Condiviso con cliente/team
+
+---
+
+**Domande? Consulta README.md o vercel.com/docs**
+
+Buon deploy! 🚀

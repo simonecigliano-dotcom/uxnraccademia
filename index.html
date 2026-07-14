@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Analisi UX, Sitemap e Raccomandazioni di Restyling per Accademia Niko Romito">
+    <meta name="author" content="Qubify">
+    <meta name="theme-color" content="#1e1e2e">
+    <title>Analisi UX - Accademia Niko Romito | Restyling</title>
+    
+    <style>
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e1e2e 0%, #2a2a3e 100%);
+            color: #e0e0e0;
+            padding: 20px;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            border-left: 4px solid #d4a574;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            color: #d4a574;
+        }
+        
+        header p {
+            font-size: 1.1em;
+            color: #b0b0b0;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .tab-btn {
+            padding: 12px 24px;
+            background: rgba(212, 165, 116, 0.2);
+            border: 1px solid #d4a574;
+            color: #d4a574;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 1em;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        
+        .tab-btn:hover {
+            background: rgba(212, 165, 116, 0.35);
+            transform: translateY(-2px);
+        }
+        
+        .tab-btn.active {
+            background: #d4a574;
+            color: #1e1e2e;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(10px);
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0);
+            }
+        }
+        
+        /* SITEMAP STYLES */
+        .sitemap-tree {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid rgba(212, 165, 116, 0.3);
+        }
+        
+        .tree-node {
+            margin-left: 0;
+            margin-bottom: 15px;
+        }
+        
+        .tree-node ul {
+            list-style: none;
+            margin-left: 30px;
+            border-left: 2px solid rgba(212, 165, 116, 0.3);
+            padding-left: 15px;
+        }
+        
+        .tree-node li {
+            margin-bottom: 10px;
+            padding: 8px 12px;
+            background: rgba(212, 165, 116, 0.05);
+            border-radius: 4px;
+            border-left: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .tree-node li:hover {
+            background: rgba(212, 165, 116, 0.15);
+            border-left-color: #d4a574;
+            padding-left: 20px;
+        }
+        
+        .level-1 {
+            font-weight: 700;
+            color: #d4a574;
+            font-size: 1.1em;
+            background: rgba(212, 165, 116, 0.1) !important;
+            padding: 12px 15px !important;
+        }
+        
+        .level-2 {
+            color: #e0e0e0;
+            font-size: 0.95em;
+        }
+        
+        .level-3 {
+            color: #a0a0a0;
+            font-size: 0.9em;
+            font-style: italic;
+        }
+        
+        /* ANALYSIS STYLES */
+        .analysis-section {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border: 1px solid rgba(212, 165, 116, 0.3);
+        }
+        
+        .analysis-section h3 {
+            color: #d4a574;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .section-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #d4a574;
+            color: #1e1e2e;
+            border-radius: 20px;
+            font-size: 0.75em;
+            font-weight: 700;
+            margin-left: 10px;
+        }
+        
+        .pros, .cons {
+            margin: 15px 0;
+        }
+        
+        .pros h4, .cons h4 {
+            color: #90ee90;
+            margin-bottom: 10px;
+            font-size: 0.95em;
+        }
+        
+        .cons h4 {
+            color: #ff6b6b;
+        }
+        
+        .point {
+            padding: 8px 0;
+            padding-left: 20px;
+            position: relative;
+            margin-bottom: 8px;
+        }
+        
+        .point:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #90ee90;
+            font-weight: bold;
+        }
+        
+        .cons .point:before {
+            content: "✗";
+            color: #ff6b6b;
+        }
+        
+        .recommendations {
+            background: rgba(100, 200, 255, 0.1);
+            padding: 20px;
+            border-left: 4px solid #64c8ff;
+            border-radius: 4px;
+            margin-top: 15px;
+        }
+        
+        .recommendations h4 {
+            color: #64c8ff;
+            margin-bottom: 12px;
+        }
+        
+        .recommendation-item {
+            padding: 8px 0;
+            padding-left: 20px;
+            position: relative;
+            margin-bottom: 8px;
+        }
+        
+        .recommendation-item:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #64c8ff;
+            font-weight: bold;
+        }
+        
+        .priority {
+            display: inline-block;
+            margin-left: 10px;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-size: 0.75em;
+            font-weight: 700;
+        }
+        
+        .priority.high {
+            background: #ff6b6b;
+            color: white;
+        }
+        
+        .priority.medium {
+            background: #ffd93d;
+            color: #1e1e2e;
+        }
+        
+        .priority.low {
+            background: #6bcf7f;
+            color: white;
+        }
+        
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .summary-card {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid rgba(212, 165, 116, 0.3);
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .summary-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-5px);
+        }
+        
+        .summary-card h4 {
+            color: #d4a574;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+        }
+        
+        .summary-card .number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #64c8ff;
+            margin: 10px 0;
+        }
+        
+        .summary-card p {
+            font-size: 0.9em;
+            color: #a0a0a0;
+        }
+        
+        .issue-matrix {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .issue {
+            background: rgba(255, 100, 100, 0.1);
+            padding: 15px;
+            border-radius: 4px;
+            border-left: 4px solid #ff6b6b;
+        }
+        
+        .issue.medium {
+            background: rgba(255, 217, 61, 0.1);
+            border-left-color: #ffd93d;
+        }
+        
+        .issue.low {
+            background: rgba(107, 207, 127, 0.1);
+            border-left-color: #6bcf7f;
+        }
+        
+        .issue h5 {
+            color: #e0e0e0;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+        }
+        
+        .issue p {
+            font-size: 0.85em;
+            color: #a0a0a0;
+            line-height: 1.5;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .tab-btn {
+                width: 100%;
+            }
+            
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .issue-matrix {
+                grid-template-columns: 1fr;
+            }
+            
+            .analysis-section {
+                padding: 15px;
+            }
+            
+            .tree-node ul {
+                margin-left: 15px;
+                padding-left: 10px;
+            }
+        }
+        
+        /* Footer */
+        footer {
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(212, 165, 116, 0.3);
+            text-align: center;
+            color: #808080;
+            font-size: 0.9em;
+        }
+        
+        footer a {
+            color: #d4a574;
+            text-decoration: none;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Scroll smooth */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Analisi UX & Sitemap</h1>
+            <p>Accademia Niko Romito | Progetto Restyling & Ottimizzazione</p>
+        </header>
+        
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab(event, 'overview')">👁️ Overview</button>
+            <button class="tab-btn" onclick="switchTab(event, 'sitemap')">🗺️ Sitemap</button>
+            <button class="tab-btn" onclick="switchTab(event, 'ux-analysis')">⚙️ UX Analysis</button>
+            <button class="tab-btn" onclick="switchTab(event, 'improvements')">💡 Suggerimenti</button>
+        </div>
+        
+        <!-- OVERVIEW -->
+        <div id="overview" class="tab-content active">
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <h4>Pagine Mappate</h4>
+                    <div class="number">25+</div>
+                    <p>Homepage + Sezioni principali + Dettagli</p>
+                </div>
+                <div class="summary-card">
+                    <h4>Livelli di Gerarchia</h4>
+                    <div class="number">3-4</div>
+                    <p>Home → Sezione → Dettaglio → Approfondimento</p>
+                </div>
+                <div class="summary-card">
+                    <h4>CTA Principali</h4>
+                    <div class="number">4</div>
+                    <p>Iscrizioni, Candidature, Newsletter, Contatti</p>
+                </div>
+                <div class="summary-card">
+                    <h4>Tech Stack</h4>
+                    <div class="number">WordPress</div>
+                    <p>+ WPBakery Page Builder</p>
+                </div>
+            </div>
+            
+            <div class="analysis-section">
+                <h3>📍 Stato Attuale del Sito</h3>
+                <p style="margin-bottom: 15px;">
+                    L'Accademia Niko Romito dispone di un sito informativo ben strutturato, costruito su <strong>WordPress con WPBakery</strong>. 
+                    La navigazione è organizzata in sezioni logiche (SCUOLA, CORSO, MASTER, PARTNER) con supporto di sottomenu. 
+                    Il sito ha una chiara vocazione informativa e di conversione (iscrizioni/candidature).
+                </p>
+                <div class="pros">
+                    <h4>✓ Punti di Forza Attuali</h4>
+                    <div class="point">Struttura gerarchica logica e navigazione ben organizzata</div>
+                    <div class="point">Ricchezza di contenuti: storie di allievi, dettagli programmi, partner</div>
+                    <div class="point">CTA chiare per iscrizioni e candidature (multipli, ben piazzati)</div>
+                    <div class="point">Brochure PDF scaricabili (italiano/inglese) disponibili</div>
+                    <div class="point">Integrazione social media nel footer</div>
+                    <div class="point">SEO base implementato (meta tags, robots, sitemap)</div>
+                </div>
+                
+                <div class="cons">
+                    <h4>✗ Problematiche Attuali</h4>
+                    <div class="point">Navigazione ridondante (SCUOLA come sezione, ma poi CORSO e MASTER come categorie separate)</div>
+                    <div class="point">Pagine molto lunghe (single page design) - difficile scrollare su mobile</div>
+                    <div class="point">Mancanza di struttura per dispositivi mobile-first</div>
+                    <div class="point">Non visibile: chat, FAQ, comparatore di programmi</div>
+                    <div class="point">CTA sparse nel testo - utente potrebbe perdersi</div>
+                    <div class="point">Sezione blog/news poco integrata nel flusso di conversione</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SITEMAP -->
+        <div id="sitemap" class="tab-content">
+            <div class="sitemap-tree">
+                <div class="tree-node">
+                    <ul>
+                        <li class="level-1">🏠 HOME</li>
+                        <ul>
+                            <li><span class="level-2">→ Hero + Mission Statement</span></li>
+                            <li><span class="level-2">→ Highlights (Corso Professionale)</span></li>
+                            <li><span class="level-2">→ Why Choose (6 punti di forza)</span></li>
+                            <li><span class="level-2">→ Success Stories (3-4 storie in grid)</span></li>
+                            <li><span class="level-2">→ CTA Iscrizioni + Newsletter</span></li>
+                        </ul>
+                    </ul>
+                    
+                    <ul style="margin-top: 20px;">
+                        <li class="level-1">📚 SCUOLA</li>
+                        <ul>
+                            <li><span class="level-2">• Niko Romito (Biografia)</span></li>
+                            <li><span class="level-2">• Didattica</span></li>
+                            <li><span class="level-2">• Agevolazioni & Borse di Studio</span></li>
+                            <li><span class="level-2">• Ristorante Didattico</span></li>
+                            <li><span class="level-2">• Tirocinio</span></li>
+                            <li><span class="level-2">• Professori (Body Docenti)</span></li>
+                            <li><span class="level-2">• Staff</span></li>
+                            <li><span class="level-2">• Struttura & Campus</span></li>
+                        </ul>
+                    </ul>
+                    
+                    <ul style="margin-top: 20px;">
+                        <li class="level-1">🍽️ CORSO</li>
+                        <ul>
+                            <li><span class="level-2">• 24° Corso Cucina Italiana Professionale</span></li>
+                            <ul>
+                                <li><span class="level-3">- Programma completo</span></li>
+                                <li><span class="level-3">- Requisiti & Selezioni</span></li>
+                                <li><span class="level-3">- Costi & Cosa Comprende</span></li>
+                                <li><span class="level-3">- Attestati & Valutazioni</span></li>
+                                <li><span class="level-3">- Borse di Studio</span></li>
+                            </ul>
+                        </ul>
+                    </ul>
+                    
+                    <ul style="margin-top: 20px;">
+                        <li class="level-1">⭐ MASTER</li>
+                        <ul>
+                            <li><span class="level-2">• Master La Pasta Secca 2025</span></li>
+                            <li><span class="level-2">• Master Cucina Evoluta</span></li>
+                            <li><span class="level-2">• Master Pasticceria</span></li>
+                            <li><span class="level-2">• Master Panificazione</span></li>
+                            <li><span class="level-2">• Master Fermentazioni</span></li>
+                        </ul>
+                    </ul>
+                    
+                    <ul style="margin-top: 20px;">
+                        <li class="level-1">🤝 PARTNER</li>
+                        <ul>
+                            <li><span class="level-2">• Partner Sostenitori</span></li>
+                            <li><span class="level-2">• Partner Didattici</span></li>
+                            <li><span class="level-2">• Partner Tecnici</span></li>
+                        </ul>
+                    </ul>
+                    
+                    <ul style="margin-top: 20px;">
+                        <li class="level-1">📰 BLOG & CONTENUTI</li>
+                        <ul>
+                            <li><span class="level-2">• Storie di Allievi (Asset Principale)</span></li>
+                            <li><span class="level-2">• News & Aggiornamenti</span></li>
+                            <li><span class="level-2">• Borse di Studio (Annunci)</span></li>
+                            <li><span class="level-2">• Ricette</span></li>
+                            <li><span class="level-2">• Libri</span></li>
+                        </ul>
+                    </ul>
+                    
+                    <ul style="margin-top: 20px;">
+                        <li class="level-1">🎬 SPECIALI</li>
+                        <ul>
+                            <li><span class="level-2">• ENI LIVE (Programma collaborativo)</span></li>
+                        </ul>
+                    </ul>
+                    
+                    <ul style="margin-top: 20px;">
+                        <li class="level-1">🚀 AZIONI CONVERSIONE</li>
+                        <ul>
+                            <li><span class="level-2">• Iscrizioni Selezioni (Form)</span></li>
+                            <li><span class="level-2">• Contatti</span></li>
+                            <li><span class="level-2">• Newsletter Subscribe</span></li>
+                        </ul>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- UX ANALYSIS -->
+        <div id="ux-analysis" class="tab-content">
+            <div class="analysis-section">
+                <h3>🎯 Architettura Informativa <span class="section-badge">NAVIGAZIONE</span></h3>
+                
+                <div class="cons">
+                    <h4>Problemi Identificati</h4>
+                    <div class="point">Menu principale ha 8 voci, ma senza distinzione chiara tra ruoli (SCUOLA è contenitore, ma CORSO e MASTER sono al livello di voce principale)</div>
+                    <div class="point">Sottomenu di SCUOLA mescola "chi siamo" (Niko Romito, Professori) con "come funziona" (Didattica, Tirocinio) e "dove" (Campus, Struttura)</div>
+                    <div class="point">Breadcrumb non sempre visibile/chiaro per orientamento utente</div>
+                    <div class="point">Mobile: probabile hamburger menu confuso dalla profondità di sottomenu</div>
+                </div>
+                
+                <div class="recommendations">
+                    <h4>🔧 Cosa Migliorare</h4>
+                    <div class="recommendation-item">Ristrutturare menu in categorie semanticamente coerenti (es. "FORMAZIONE" > Corso + Master, "CHI SIAMO" > Staff + Struttura) <span class="priority high">HIGH</span></div>
+                    <div class="recommendation-item">Aggiungere breadcrumb sticky per navigazione agevole <span class="priority medium">MEDIUM</span></div>
+                    <div class="recommendation-item">Creare un "Sitemap Visuale" come pagina dedicata per utenti smarriti <span class="priority low">LOW</span></div>
+                </div>
+            </div>
+            
+            <div class="analysis-section">
+                <h3>📱 Responsive & Mobile UX <span class="section-badge">MOBILE FIRST</span></h3>
+                
+                <div class="cons">
+                    <h4>Problemi Identificati</h4>
+                    <div class="point">Single-page design: pagine lunghe richiedono molto scroll su mobile (pagina Corso professionale molto densa)</div>
+                    <div class="point">CTA sparse: utente su mobile può perdere il bottone "Iscrizioni" mentre scorre</div>
+                    <div class="point">Tabelle dei programmi poco leggibili su schermi piccoli</div>
+                    <div class="point">Hero + sezioni non ottimizzate per mobile viewport</div>
+                </div>
+                
+                <div class="recommendations">
+                    <h4>🔧 Cosa Migliorare</h4>
+                    <div class="recommendation-item">Implementare "Sticky CTA Button" (es. sticky footer con bottone "Candidati" o "Scopri di più") <span class="priority high">HIGH</span></div>
+                    <div class="recommendation-item">Spezzare pagine lunghe in moduli collapsibili (Accordion pattern) per mobile <span class="priority high">HIGH</span></div>
+                    <div class="recommendation-item">Ottimizzare tabelle programmi con grid o card layout per mobile <span class="priority medium">MEDIUM</span></div>
+                    <div class="recommendation-item">Testare viewport su device reali (iPhone, Android) <span class="priority medium">MEDIUM</span></div>
+                </div>
+            </div>
+            
+            <div class="analysis-section">
+                <h3>🎬 Contenuti & Storytelling <span class="section-badge">ENGAGEMENT</span></h3>
+                
+                <div class="pros">
+                    <h4>✓ Punti di Forza</h4>
+                    <div class="point">Sezione "Storie di Allievi" è un asset fantastico - testimonianze autentiche e coinvolgenti</div>
+                    <div class="point">Video (intervista Niko Romito da TV2000) è ben posizionato - tocca emotivamente</div>
+                    <div class="point">Contenuti ricchi: programmi dettagliati, requisiti chiari, costi trasparenti</div>
+                </div>
+                
+                <div class="cons">
+                    <h4>✗ Aree di Miglioramento</h4>
+                    <div class="point">Storie di allievi non sono ben integrate nel customer journey (sezione separata, poco raggiungibile)</div>
+                    <div class="point">Blog (News, Ricette, Libri) è poco integrato nella conversione - appare come afterthought</div>
+                    <div class="point">Mancano testimonial video (alumni intervistati)</div>
+                    <div class="point">Mancano case study visivi (prima/dopo allievi)</div>
+                    <div class="point">Gallery foto/video della struttura non ben evidenziate</div>
+                </div>
+                
+                <div class="recommendations">
+                    <h4>🔧 Cosa Migliorare</h4>
+                    <div class="recommendation-item">Posizionare slider "Storie di Allievi" NELLA HOME (non sezione separata) per social proof immediato <span class="priority high">HIGH</span></div>
+                    <div class="recommendation-item">Creare video-testimonial 30-60sec di alumni (visibili sulla pagina del corso) <span class="priority high">HIGH</span></div>
+                    <div class="recommendation-item">Aggiungere gallery lightbox della struttura/laboratori con didascalie <span class="priority medium">MEDIUM</span></div>
+                    <div class="recommendation-item">Creare filtro/ricerca per storie di allievi (per specialità, anno, location tirocinio) <span class="priority medium">MEDIUM</span></div>
+                    <div class="recommendation-item">Integrar news/blog in widget homepage (es. "Ultime Notizie" con link a blog) <span class="priority low">LOW</span></div>
+                </div>
+            </div>
+            
+            <div class="analysis-section">
+                <h3>🚀 Funzionalità & Interazione <span class="section-badge">FEATURES</span></h3>
+                
+                <div class="cons">
+                    <h4>Funzionalità Mancanti</h4>
+                    <div class="point"><strong>Niente Chat/Live Support:</strong> Visitatore che ha domande deve contattare via email/form (friction)</div>
+                    <div class="point"><strong>Niente FAQ/Accordions:</strong> Domande ricorrenti sulla selezione, costi, alloggi non sono affrontate</div>
+                    <div class="point"><strong>Niente Comparatore Programmi:</strong> Clienti che valutano Corso vs Master non hanno tool visuale</div>
+                    <div class="point"><strong>Niente Calcolatore Costi:</strong> Es. "Costo totale con finanziamento" non è immediato</div>
+                    <div class="point"><strong>Niente Timeline Visuale:</strong> Il programma annuale (1 mese teoria → 4 mesi pratica → 6 mesi tirocinio) potrebbe essere una timeline grafica</div>
+                </div>
+                
+                <div class="recommendations">
+                    <h4>🔧 Cosa Implementare (Priorità)</h4>
+                    <div class="recommendation-item">Aggiungere <strong>Live Chat Widget</strong> (es. Intercom, Tidio) per support in tempo reale <span class="priority high">HIGH</span></div>
+                    <div class="recommendation-item">Creare <strong>Pagina FAQ Espandibile</strong> con domande su selezione, costi, alloggi, tirocinio, placement <span class="priority high">HIGH</span></div>
+                    <div class="recommendation-item">Implementare <strong>Timeline Interattiva</strong> del programma annuale (visual + testo) <span class="priority medium">MEDIUM</span></div>
+                    <div class="recommendation-item">Aggiungere <strong>Modulo Form Avanzato</strong> (multi-step form con validazione) per candidature <span class="priority medium">MEDIUM</span></div>
+                    <div class="recommendation-item">Creare <strong>Comparatore Corso/Master</strong> (tabella interattiva con filtri) <span class="priority medium">MEDIUM</span></div>
+                </div>
+            </div>
+            
+            <div class="analysis-section">
+                <h3>🎯 Funnel di Conversione <span class="section-badge">CONVERSION</span></h3>
+                
+                <div class="cons">
+                    <h4>Problemi nel Funnel</h4>
+                    <div class="point"><strong>Awareness → Consideration:</strong> Chi arriva sa cos'è l'Accademia, ma non sa differenza tra Corso e Master</div>
+                    <div class="point"><strong>Consideration → Decision:</strong> Mancano testimonial video, mancano FAQ su costi/alloggi/placement</div>
+                    <div class="point"><strong>Decision → Action:</strong> Form iscrizioni non ha lead nurturing email (no welcome email, no follow-up sequence)</div>
+                    <div class="point">Niente retargeting pixel (Google Analytics, Facebook Pixel) → difficile re-engagement</div>
+                </div>
+                
+                <div class="recommendations">
+                    <h4>🔧 Cosa Migliorare</h4>
+                    <div class="recommendation-item">Creare landing page dedicata per ogni Master <span class="priority high">HIGH</span></div>
+                    <div class="recommendation-item">Implementare <strong>Email Marketing Automation:</strong> Post-iscrizione → email di benvenuto + follow-up <span class="priority high">HIGH</span></div>
+                    <div class="recommendation-item">Aggiungere pixel tracking (Google Tag Manager, Meta Pixel) per retargeting <span class="priority medium">MEDIUM</span></div>
+                    <div class="recommendation-item">Creare <strong>Booking/Consultation Call</strong> (es. Calendly) per selezioni personalizzate <span class="priority medium">MEDIUM</span></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- IMPROVEMENTS -->
+        <div id="improvements" class="tab-content">
+            <div class="analysis-section">
+                <h3>🎯 Piano di Restyling Prioritizzato</h3>
+                <p style="margin-bottom: 20px;">Suggerimenti organizzati per impatto e sforzo di implementazione:</p>
+                
+                <h4 style="color: #d4a574; margin-top: 25px; margin-bottom: 15px;">🔴 FASE 1: QUICK WINS (0-2 mesi)</h4>
+                <div class="issue-matrix">
+                    <div class="issue">
+                        <h5>1. Sticky CTA Button</h5>
+                        <p>Footer sticky con bottone "Candidati Ora" + modulo rapido. Sforzo: basso, impatto: alto (più conversioni).</p>
+                    </div>
+                    <div class="issue">
+                        <h5>2. FAQ Page</h5>
+                        <p>Creare pagina FAQ dedicata con accordion su: selezioni, costi, alloggi, tirocinio, placement. Sforzo: basso.</p>
+                    </div>
+                    <div class="issue">
+                        <h5>3. Live Chat Widget</h5>
+                        <p>Integrare Intercom o Tidio per live support. Sforzo: minimo (plug&play), impatto: conversione +15-20%.</p>
+                    </div>
+                    <div class="issue">
+                        <h5>4. Master Landing Pages</h5>
+                        <p>Creare pagina dedicata per ogni Master (non raggruppati). Sforzo: medio, impatto: alto (SEO + conversione).</p>
+                    </div>
+                    <div class="issue">
+                        <h5>5. Mobile Optimization</h5>
+                        <p>Testare e fixare mobile viewport. Accordions per sezioni lunghe. Sforzo: medio.</p>
+                    </div>
+                    <div class="issue">
+                        <h5>6. Email Automation</h5>
+                        <p>Setup post-candidatura email (es. Mailchimp autoresponder). Sforzo: basso, impatto: altissimo (nurture).</p>
+                    </div>
+                </div>
+                
+                <h4 style="color: #ffd93d; margin-top: 30px; margin-bottom: 15px;">🟡 FASE 2: MIDDLE GROUND (2-4 mesi)</h4>
+                <div class="issue-matrix">
+                    <div class="issue medium">
+                        <h5>7. Storie di Allievi in Home</h5>
+                        <p>Integrare carousel/slider "Success Stories" NELLA homepage per social proof immediato. Impatto: conversione +10-15%.</p>
+                    </div>
+                    <div class="issue medium">
+                        <h5>8. Timeline Programma</h5>
+                        <p>Creare visualizzazione grafica timeline (teoria → pratica → tirocinio). Impatto: clarity, riduce drop-off.</p>
+                    </div>
+                    <div class="issue medium">
+                        <h5>9. Video Testimonial</h5>
+                        <p>Produrre 3-4 video brevi (30-60sec) di alumni su loro esperienza. Sforzo: medio (produzione + editing).</p>
+                    </div>
+                    <div class="issue medium">
+                        <h5>10. Comparatore Corso/Master</h5>
+                        <p>Tabella interattiva con filtri per differenze tra offerte. Impatto: UX + conversione.</p>
+                    </div>
+                    <div class="issue medium">
+                        <h5>11. Lighthouse Optimization</h5>
+                        <p>Audit performance, ottimizzare immagini, ridurre DOM. Target: score 85+ su mobile/desktop.</p>
+                    </div>
+                    <div class="issue medium">
+                        <h5>12. Advanced Form (Multi-step)</h5>
+                        <p>Replace form semplice con multi-step form (nome → email → motivazione → interessi master).</p>
+                    </div>
+                </div>
+                
+                <h4 style="color: #6bcf7f; margin-top: 30px; margin-bottom: 15px;">🟢 FASE 3: FUTURE ENHANCEMENTS (4+ mesi)</h4>
+                <div class="issue-matrix">
+                    <div class="issue low">
+                        <h5>13. Gallery Lightbox</h5>
+                        <p>Integrazione foto/video struttura con lightbox gallery. Mostra ambienti, laboratori, ristorante.</p>
+                    </div>
+                    <div class="issue low">
+                        <h5>14. Calcolatore Finanziamento</h5>
+                        <p>Widget interattivo: slider costo → mostra rate mensili con diversi bancari partner.</p>
+                    </div>
+                    <div class="issue low">
+                        <h5>15. Calendly Integration</h5>
+                        <p>Booking personalizzato per selezioni/consulenze (visible per candidati selezionati).</p>
+                    </div>
+                    <div class="issue low">
+                        <h5>16. Retargeting Campaigns</h5>
+                        <p>Setup Google Ads + Facebook retargeting per visitatori che non si sono candidati.</p>
+                    </div>
+                    <div class="issue low">
+                        <h5>17. Blog Strategy</h5>
+                        <p>Content marketing: articoli su cucina italiana, ricette, dietologia (long-tail SEO).</p>
+                    </div>
+                    <div class="issue low">
+                        <h5>18. Schema.org Markup</h5>
+                        <p>EventSchema per corsi, ReviewSchema per testimonial. Migliora SERP snippet.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="analysis-section">
+                <h3>💻 Considerazioni Tecniche per il Restyling</h3>
+                
+                <div style="background: rgba(212, 165, 116, 0.1); padding: 15px; border-radius: 4px; margin-bottom: 20px;">
+                    <h4 style="color: #d4a574; margin-bottom: 10px;">Stack Consigliato per Restyling</h4>
+                    <div class="point" style="margin-bottom: 8px;"><strong>Opzione A (Keep WordPress):</strong> Mantenere WordPress, cambiare tema (es. Neve Pro, Astra PRO), abbandonare WPBakery, usare Elementor o Gutenberg block editor. Costo: basso (~2-3k€), time-to-market: veloce (1-2 mesi).</div>
+                    <div class="point" style="margin-bottom: 8px;"><strong>Opzione B (Full Redesign):</strong> Migrare a Headless CMS (es. Strapi/Contentful) + Next.js/React frontend. Costo: alto (~8-15k€), time-to-market: 3-4 mesi, ma massima flessibilità e performance.</div>
+                    <div class="point"><strong>Opzione C (Hybrid):</strong> WordPress + tema moderno + custom development selettivo per funzionalità nuove (live chat, form, timeline). Costo: medio (~4-6k€), time-to-market: 2-3 mesi.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>📄 Analisi UX - Accademia Niko Romito | © Qubify | Luglio 2026</p>
+        <p style="margin-top: 10px; font-size: 0.85em;">Documento confidenziale per uso interno e presentazione cliente</p>
+    </footer>
+    
+    <script>
+        function switchTab(event, tabId) {
+            // Previeni default behavior
+            event.preventDefault();
+            
+            // Hide all tabs
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Show selected tab and mark button as active
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+        }
+        
+        // Smooth scroll to top on load
+        window.addEventListener('load', () => {
+            document.documentElement.scrollTop = 0;
+            document.body.scrollTop = 0;
+        });
+    </script>
+</body>
+</html>
